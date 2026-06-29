@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Menu II</title>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script> 
+    
+</head>
+<style>
+* {margin: 0;padding: 0;box-sizing:border-box;}
+
+body{min-height: 100vh;display: flex;justify-content: center;align-items: center;background: #222327;}
+
+.card{
+    width: 300px;height: 300px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;}
+
+.card .tipper{
+width: 55px;height: 55px;
+border-radius: 50%;
+border: 2px solid #0f0;
+
+position: absolute;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+
+color:#0f0;
+font-size: 2em;
+cursor:pointer;
+
+
+transition: 0.9s;
+}
+
+.card .tipper.active{
+background:#0f0;
+color: #fff;
+
+/*effect*/
+transform: rotate(315deg);
+}
+.card li{
+position: absolute;
+left: 10px;
+
+width: 55px;height: 55px;
+border-radius: 50%;
+border:2px solid #0f0;
+
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+
+list-style-type:none;
+transform-origin:  240% 35%;/*140PX*/
+pointer-events:none;
+scale:0;
+transform:
+rotate(calc(360deg / 8 * var(--i))) 
+translateX(10px);
+
+transition: 0.9s;
+transition-delay: calc(0.4s * var(--i));
+}
+
+.card.active li{
+    scale:1;
+    pointer-events:initial;
+}
+
+.card li a{
+width: 45px; height: 45px;border-radius: 50%;
+
+display: flex;justify-content: center;align-items: center;
+
+color:#0f0;
+font-size: 1.75em;
+
+transition: 0.9s;
+transform: rotate(calc(360deg / - 8 * var(--i)));
+
+}
+.card li.active a{
+background: #0f0;
+color: #222327;
+
+
+}
+</style>
+<body>
+
+  <ul class="card">
+<!--(li[style="--i:$"]>a[href=#])*8--> 
+   
+   <div class="tipper"><ion-icon name="close-outline"></ion-icon></div>
+
+   <li style="--i:1"><a href="#">💩</a></li>
+   <li style="--i:2"><a href="#">♻️</a></li>
+   <li style="--i:3"><a href="#">🍻</a></li>
+   <li style="--i:4"><a href="#">👽️</a></li>
+   <li style="--i:5"><a href="#">✏️</a></li>
+   <li style="--i:6"><a href="#">🚀</a></li>
+   <li style="--i:7"><a href="#">🔥</a></li>
+   <li style="--i:8"><a href="#">💡</a></li>
+
+</ul>
+
+
+
+<script>
+const card = document.querySelector('.card');
+const tipper = document.querySelector('.tipper');
+const liPackage = document.querySelector('li');
+tipper.onclick = () => {
+
+tipper.classList.toggle('active');
+card.classList.toggle('active');
+
+}
+
+liPackage.forEach(li => li.addEventListener('click',function(){
+
+ liPackage.forEach( li =>
+ 
+ li.classList.remove('acitve'));
+
+ this.classList.add('active');
+ 
+}
+))
+
+</script>
+</body>
+</html>

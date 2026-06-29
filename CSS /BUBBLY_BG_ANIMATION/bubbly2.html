@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubbly2</title>
+
+<style>
+*{margin: 0;padding: 0;box-sizing: border-box;}
+body{
+ 
+width: 100vw;
+min-height: 100vh;
+background-color: red;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+
+overflow: hidden;
+}
+
+h1{
+position: absolute;
+top: 95%;
+left: 60%;
+transform: translate(-50%, -50%);
+
+color: red;
+font-size: 70px;
+font-family: 'Courier New', Courier, monospace;
+z-index: 2;
+}
+
+.box{
+ position: relative;
+ display: flex;
+ flex-wrap: wrap;
+ 
+ width: 100%;
+ min-height: 100vh;
+ justify-content: center;
+ align-items: center;
+}
+
+.box span{
+position: relative;
+min-width: 20px;
+min-height: 20px;
+border-radius: 50%;
+
+/*DISPENSABLE FIELDS*/
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+
+
+.box span::before{
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+border-radius: 50%;
+
+
+background-color: #000000;
+background-image: url('./img/pencils.jpg');
+background-position: center;
+background-size: cover;
+background-attachment: fixed;
+
+transition: 4s;
+opacity: 0;
+pointer-events: none;
+}
+
+.box span:hover::before{
+ width: 1700%;
+ height: 1700%;
+ 
+ opacity: 1;
+ transition: 0;
+ pointer-events: auto;
+ 
+}
+
+svg{
+    border: 2px dotted #e000ff;
+}
+</style>
+
+</head>
+<body>
+<h1>Buen Día!</h1>
+<section class="box"></section>
+
+
+
+<script>
+
+/*TO JUMP THE GUN(PRECIPITATE)
+AS MUCH AS  'SPAN ' ELEMENTS 
+ARE NECESSARIES: 100 OR MORE*/
+
+for (let i = 0; i <= 2700; i++) {
+const spanC = document.createElement('span');
+document.querySelector('.box').appendChild(spanC);
+}  
+
+</script>
+</body>
+</html>

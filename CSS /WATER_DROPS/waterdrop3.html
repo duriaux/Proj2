@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droplets</title>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<style>
+*{margin: 0;padding: 0;box-sizing: border-box;}
+
+body{
+width: 100vw;height: 100vh;
+/*background: #eee9;*/
+background: linear-gradient(
+225deg,
+orange 0%,
+yellow 50%,
+red 110%
+);
+
+display: grid;place-items: center;
+}
+
+section{display: flex;gap: 40px;}
+
+div.droplet{
+width: 220px;height: 220px;
+border-radius: 50%;
+
+display: flex;
+justify-content: space-around;
+align-items: center;
+
+position:relative;
+}
+
+.heart{
+box-shadow: 
+inset 20px 20px 20px rgba(0, 0, 0, 0.05),
+15px 25px 10px rgba(0, 0, 0, 0.05),
+15px 20px 20px rgba(0, 0, 0, 0.05),
+inset -10px -10px 15px rgba(255, 255, 255, 0.9);
+
+}
+.flashlight{
+box-shadow: 
+inset 30px 30px 30px rgba(0, 0, 0, 0.100),
+20px 30px 10px rgba(0, 0, 0, 0.100),
+15px 20px 20px rgba(0, 0, 0, 0.100),
+inset -15px -15px 15px rgba(255, 255, 255, 0.838);
+}
+.happyface{
+box-shadow: 
+inset 40px 40px 40px rgba(0, 0, 0, 0.200),
+25px 35px 10px rgba(0, 0, 0, 0.200),
+15px 20px 20px rgba(0, 0, 0, 0.200),
+inset -20px -20px 15px rgba(255, 255, 255, 0.644);
+}
+
+.droplet::before{
+content:'';
+
+width: 25px;height: 25px;
+border-radius: 50%;
+background: #fff;
+
+position:absolute;
+top: 80px;
+left: 20px;
+
+
+}
+
+
+.droplet::after{
+content:'';
+
+width: 14px;
+height: 14px;
+border-radius: 50%;
+background: #fff;
+
+position:absolute;
+top:50px;
+left: 50px;
+
+}
+.droplet ion-icon{
+color: red;
+font-size: 7em;
+font-weight: bolder;
+}
+
+
+</style>
+
+<body>
+<section>
+<div class="droplet heart">
+<ion-icon name="heart-outline"></ion-icon>
+</div>
+<div class="droplet flashlight">
+<ion-icon name="flashlight-outline"></ion-icon>
+</div>
+<div class="droplet happyface">
+<ion-icon name="happy-outline"></ion-icon>
+</div>
+</section>
+
+
+</body>
+</html>

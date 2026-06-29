@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruit Soda</title>
+<link rel="stylesheet" href="fruit.css">
+</head>
+<body>
+<main>
+
+<!--DIV ITEM 0-->
+<div class="item active strawberry"style="--bg:#EA3D41">
+  <div class="title">Strawberry</div>
+  <img src="./img/strawberryForegroundBlur.png" alt="fruit" class="fruit">
+  <img src="./img/strawberrySoda.png" alt="soda" class="soda">
+</div>
+
+
+<!--**********************************-->
+<!--**********************************-->
+<!--**********************************-->
+<!--**********************************-->
+<!--DIV ITEM 1-->
+<div class="item orange"style="--bg:#E7A043">
+  <div class="title">Orange</div>
+  <img src="./img/orangeForegroundBlur.png" alt="fruit" class="fruit">
+  <img src="./img/orangeSoda.png" alt="soda" class="soda">
+</div>
+
+<!--**********************************-->
+<!--**********************************-->
+<!--**********************************-->
+<!--**********************************-->
+<!--DIV ITEM 2-->
+<div class="item avocado"style="--bg:#2D5643">
+  <div class="title">Avocado</div>
+  <img src="./img/avocadoForegroundBlur.png" alt="fruit" class="fruit">
+  <img src="./img/avocadoSoda.png" alt="soda" class="soda">
+</div>
+
+<!--**********************************-->
+<!--**********************************-->
+<!--**********************************-->
+<!--**********************************-->
+<!--DIV ARROW-->
+
+<div class="arrow">
+  <button id="prev"> < </button>
+  <button id="next"> > </button>
+</div>
+
+</main>
+<!--
+<script src="fruit.js"></script>
+-->
+<script>
+
+let items = document.querySelectorAll('.item')
+let prevBtn = document.querySelector('#prev')
+let nextBtn = document.querySelector('#next')
+
+console.log(items.item(0))
+console.log(items.item(1))
+console.log(items.item(2))
+
+let active = 0
+let itemsLength = items.length //3 items
+
+nextBtn.onclick = () => {
+items.item(active).classList.remove('active')
+active = active >= 0 && active < itemsLength - 1? active + 1 : 0;
+items.item(active).classList.add('active');
+}//prevBtn
+
+
+
+
+</script>
+</body>
+</html>

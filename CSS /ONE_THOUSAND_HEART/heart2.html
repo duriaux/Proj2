@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thousand Hearts II</title>
+<style>
+
+
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+DE+Grund:wght@100..400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+DE+Grund:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+*{margin: 0;padding: 0;box-sizing: border-box;}
+
+:root{
+--f:"Poppins";
+--f2: "Poppins", sans-serif;
+font-weight: 900;
+font-style: normal;
+}
+
+
+
+.container{
+width: 100%; height: 100vh;
+
+background-color: #ffffff;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='0' y1='1' y2='0' gradientTransform='rotate(0,0.5,0.5)'%3E%3Cstop offset='0' stop-color='%230FF'/%3E%3Cstop offset='1' stop-color='%23CF6'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='0' y1='0' y2='1' gradientTransform='rotate(189,0.5,0.5)'%3E%3Cstop offset='0' stop-color='%23F00'/%3E%3Cstop offset='1' stop-color='%23FC0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='%23FFF' fill-opacity='0' stroke-miterlimit='10'%3E%3Cg stroke='url(%23a)' stroke-width='43.23'%3E%3Cpath transform='translate(-59.5 13.6) rotate(8.5 1409 581) scale(1.034)' d='M1409 581 1450.35 511 1490 581z'/%3E%3Ccircle stroke-width='14.41' transform='translate(-34 34) rotate(10.2 800 450) scale(1.017)' cx='500' cy='100' r='40'/%3E%3Cpath transform='translate(30.6 -102) rotate(102 401 736) scale(1.017)' d='M400.86 735.5h-83.73c0-23.12 18.74-41.87 41.87-41.87S400.86 712.38 400.86 735.5z'/%3E%3C/g%3E%3Cg stroke='url(%23b)' stroke-width='13.1'%3E%3Cpath transform='translate(204 -13.6) rotate(3.4 150 345) scale(0.966)' d='M149.8 345.2 118.4 389.8 149.8 434.4 181.2 389.8z'/%3E%3Crect stroke-width='28.82' transform='translate(-136 -85) rotate(122.4 1089 759)' x='1039' y='709' width='100' height='100'/%3E%3Cpath transform='translate(-204 68) rotate(20.4 1400 132)' d='M1426.8 132.4 1405.7 168.8 1363.7 168.8 1342.7 132.4 1363.7 96 1405.7 96z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+background-attachment: fixed;
+background-size: cover;
+''
+position: absolute;
+display: flex;
+justify-content: center;
+align-items: center;
+overflow: hidden;
+}
+
+.container .part1, .part2, .part3{
+font-family: var(--f);
+font-size: 30px;
+font-weight: 900;
+text-transform: capitalize;
+background-image:linear-gradient(0deg, purple 0%,purple 5%,green 5%,green 40%, purple 50%);
+background-clip: text;
+-webkit-text-fill-color: transparent;
+
+
+
+animation: pulse 20s linear both;
+animation-delay: 50s;
+
+}
+.fragment2{
+animation: pulse 20s linear both;
+animation-delay: 70s;
+
+}
+.fragment3{
+animation: pulse  20s linear both;
+animation-delay: 90s;
+}
+
+.rhythm{
+width: 50px;height: 50px;
+background:red;
+box-shadow:
+20px 20px 40px rgba(0,0,0,0.2);
+
+position:absolute;
+
+transform: rotate(45deg);
+z-index: 1;
+}
+.rhythm::before{
+content: '';
+position: absolute;
+top: -50%;
+left: 0;
+
+width: 100%;
+height: 100%;
+background: inherit;
+box-shadow:
+0px -20px 20px rgba(0,0,0,0.1); 
+
+border-radius: 50%;
+
+z-index: -1;
+
+}
+
+.rhythm::after{
+content: '';
+position: absolute;
+top: 0;
+left: -50%;
+
+width: 100%;
+height: 100%;
+background: inherit;
+box-shadow: 
+-20px 0px 20px rgba(0,0,0,0.1);
+
+
+border-radius: 50%;
+
+z-index: -1;
+}
+
+p{
+display: grid;
+place-items: center;
+transform: rotate(320deg);
+
+font-family: var(--f2);
+font-size: 8.4px;
+
+position: absolute;
+top:-5px;
+left:-14px;
+
+animation: pulse 20s linear both;
+animation-delay: 30s;
+
+}
+@keyframes pulse {
+0%{opacity: 0.0;}
+10%{opacity: 0.1;}
+20%{opacity: 0.2;}
+30%{opacity: 0.3;}
+40%{opacity: 0.4;}
+50%{opacity: 0.5;}
+60%{opacity: 0.6;}
+70%{opacity: 0.7;}
+80%{opacity: 0.8;}
+90%{opacity: 0.9;}
+100%{opacity: 1.0;}
+    
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+<div class="fragment1">
+    <h1 class="part1">Merci,</h1>
+</div>
+<div class="fragment2">
+    <h1 class="part2"> votre existence</h1>
+</div>
+<div class="fragment3">
+    <h1 class="part2"> complète ma vie !</h1>
+</div>
+
+
+<script src="anime.min.js"></script>
+<script>
+
+
+for (let i = 0; i < 30; i++) {
+
+const container = document.querySelector('.container');
+const div = document.createElement('div');
+div.classList.add('rhythm');
+container.appendChild(div);
+
+const p = document.createElement('p');
+p.innerHTML = 'Joeux <br> Anniversaire,<br>Mérè Célia!';
+p.style.color = 'white';
+
+
+div.appendChild(p);
+
+}
+
+
+function pulsation(){
+anime({
+targets: '.rhythm',
+translateX: function(){
+return anime.random(-700, 700);
+},
+translateY: function(){
+return anime.random(-700,700);
+},
+rotate: 45,
+scale: function(){
+return anime.random(3,3);
+},
+easing:'easeInOutBack',
+duration: 8000,
+delay: anime.stagger(22),
+complete: pulsation,
+})
+
+
+}
+pulsation();
+
+</script>
+</body>
+</html>

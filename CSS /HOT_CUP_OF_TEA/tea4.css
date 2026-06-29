@@ -1,0 +1,138 @@
+.boa{
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap:12px;
+
+position: absolute;
+top:37px;
+left:17px;
+
+}
+
+.salute{
+
+display: flex;
+justify-content: center;
+align-items: center;
+letter-spacing: 14px;
+font-weight: bolder;
+
+
+font-size: 2.00em;
+text-transform: uppercase;
+
+
+
+}
+
+.fadeIn{
+animation: fadeIn 15s linear both;
+}
+
+
+.char1{
+--clr:red;
+animation-delay: 5s;
+opacity: 0;
+}
+
+.char2{
+--clr:orange;
+animation-delay: 40s;
+}
+
+
+.char3{
+--clr:brown;
+animation-delay: 10s;
+}
+
+
+.char4{
+--clr:green;
+animation-delay: 30s;
+}
+
+
+
+.char5{
+--clr:blue;   
+animation-delay: 20s;
+}
+
+
+.char6{
+--clr:red;
+animation-delay: 15s;
+}
+.char7{
+--clr:orange;
+animation-delay: 5s;
+}
+
+.char8{
+--clr:purple;
+animation-delay: 15s;
+}
+
+.char9{
+--clr:rgb(21, 0, 255);
+animation-delay: 20s;
+}
+
+.char10{
+--clr:rgb(117, 227, 44);
+animation-delay: 30s;
+}
+.char11{
+--clr:brown;
+animation-delay: 5s;
+}
+.char12{
+--clr:red;
+animation-delay: 10s;
+}
+
+.char13{
+--clr:rgb(241, 83, 162);
+animation-delay: 40s;
+}
+
+.char14{
+--clr:rgb(255, 140, 0);
+animation-delay: 5s;
+}
+.char15{
+--clr:rgb(64, 0, 255);
+animation-delay: 10s;
+}
+.char16{
+--clr:rgb(255, 85, 0);
+animation-delay: 30s;
+}
+
+
+.color{
+color: var(--clr);
+font-size:1.3em;
+
+
+}
+
+
+@keyframes fadeIn{
+0%{opacity: 0.0;}
+10%{opacity:0.10;}
+20%{opacity:0.20;}
+30%{opacity:0.30;}
+40%{opacity:0.40;}
+50%{opacity:0.50;}
+60%{opacity:0.60;}
+70%{opacity:0.70;}
+80%{opacity:0.80;}
+90%{opacity:0.90;}
+100%{opacity:1;}
+}
+

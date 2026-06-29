@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    body{
+        width: 100vw;
+        height: 100vh;
+        background: rgb(25, 112, 141);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        top: 60px;
+
+    }
+  
+    .handle{
+    width: 220px; height: 240px;
+    border: 40px solid #c61a1a;
+    border-radius:50% ;
+    border-left: 25px solid transparent;
+    border-bottom: 25px solid transparent;
+    
+   transform: rotate(42deg);
+}
+
+.cup{
+width: 280px;
+height: 320px;
+background-color: aqua;
+border-bottom-left-radius: 45%;
+border-bottom-right-radius: 45%;
+
+margin: 20px;
+
+
+}
+div.top{
+width: 280px;
+height: 40px;
+background: linear-gradient(to right, #f9f9f9,#d9d9d9);
+border-radius: 50%;
+margin: 30px;
+
+}
+.circle{
+width: calc(280px - 20px);
+height: calc(300px - 250px);
+background: linear-gradient(to left, #f9f9f9, #d9d9d9);
+border-radius: 50%;
+margin: 40px;
+box-sizing: border-box;
+overflow: hidden;
+}
+
+.tea{
+width: 260px;height: 50px;
+background: radial-gradient(#de9216,#de9216);
+border-radius: 50%;
+}
+div{
+    margin-bottom: 10%;
+}
+.plate{
+width: 500px;height: 280px;
+background: linear-gradient(to right, #f9f9f9, #e7e7e7);
+border-radius: 50%;
+}
+.plate::before{
+content: '';
+top:21px;
+left:21px;
+bottom:21px;
+right:21px;
+background: linear-gradient(to right, #f9f9f9,#e7e7e7);
+border-radius: 50%;
+}
+.plate::after{
+content: '';
+top: 30px; 
+right: 30px; 
+bottom: 30px; 
+left: 30px;
+background: radial-gradient( rgba(0,0,0,0.2)25%, transparent, transparent); 
+border-radius: 50%;
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="box">
+
+<div class="handle">
+        
+</div>
+<div class="box2">
+
+<div class="cup">
+        
+</div>
+
+
+<div class="box3">
+
+<div class="top">
+        
+</div>
+
+
+
+<div class="box4">
+
+<div class="circle"> </div>
+
+</div>
+
+
+
+<div class="box5">
+
+<div class="tea"> </div>
+
+</div>
+
+
+<div class="box6">
+
+<div class="plate">
+            
+</div>
+
+</div>
+
+</body>
+</html>

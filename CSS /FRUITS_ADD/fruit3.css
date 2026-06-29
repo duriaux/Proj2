@@ -1,0 +1,109 @@
+.flagship
+{
+height: inherit;
+
+}
+
+.flagship .item
+{
+display: none;
+position: absolute;
+top: 0;
+left: 0;
+
+
+width: 100%;height: 100vh;
+
+background: var(--environment);
+
+overflow: hidden;
+}
+.flagship .item.active{
+display:block;
+}
+
+.highlight
+{
+font-family: "Danfo", serif;
+font-weight: 400;
+font-variation-settings:
+"ELSH" 0;
+font-size: 17em;
+color: #fff;
+opacity: .7;
+
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+
+/*z-index: 1;*/
+
+}
+.earth
+{
+width: 70%;
+/*max-width: 55em;
+display: block;*/
+
+position: absolute;
+top: 0;
+left: 200px;
+
+z-index: 3;
+}
+.pop
+{
+width: 400px;
+
+/*max-width: 25em;
+display: inline-block;*/
+text-align: center;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+
+z-index: 2;
+animation: fade 4s ease-in-out;
+}
+@keyframes fade
+{
+    from{top:100%; opacity: 0;}
+}
+
+
+
+#btn #bear_left, #btn #bear_right
+{
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+
+width: 50px;
+height: 50px;
+border-radius: 50%;
+border:2px solid #eee;
+background: #fffffeb0;
+
+cursor: pointer;
+
+font-size: 30px;
+color: #fff;
+
+z-index: 4;
+}
+#btn #bear_left 
+{
+   
+    left: 30px;
+   
+    
+}
+
+#btn #bear_right
+{ 
+   
+    right:30px;
+  
+}

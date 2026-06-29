@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Moving</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+*{margin: 0;padding: 0;box-sizing: border-box;font-family: 'Roboto',sans-serif;}
+body{/*free w*/min-height: 100vh;background: #f77f00; position: relative; display: flex;justify-content: center;align-items: center;  overflow: hidden;}
+
+.container{
+    width: 100%;height: 100%;
+
+    /*no effect*/
+    position: absolute;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;}
+
+h2{
+    color: #fff;
+    font-weight: 900;
+    font-size: 10em;
+
+    text-align: center;
+    line-height: 0.8em;
+
+    z-index:1000;
+    
+    }
+
+    h2 span{
+        font-size: 0.2em;
+        letter-spacing: 0.4em;
+        font-weight: 400;
+        text-transform: uppercase;
+    }
+
+.block{
+position: absolute;
+width: 50px;height: 100px;background: #f77f00;
+box-shadow:
+-2px 2px 0px #183954,
+-4px 4px 0px #183954,
+-6px 6px 0px #183954,
+-8px 8px 0px #183954,
+-18px 18px 20px  rgba(0,0,0,0.5),
+-18px 18px 50px  rgba(0,0,0,0.5);
+
+display: grid;place-items: center;
+font-size: 2em;
+
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <h2><span>My First Anime On <br>
+        </span>Anime.js</h2>
+    </div>
+
+
+<script src="anime.min.js"></script>
+
+<script>
+const container = document.querySelector('.container');
+for (var i = 0; i <=100; i++) {
+    const div = document.createElement('div');
+    div.classList.add('block');
+    container.appendChild(div);
+    div.innerHTML = '🧑 <br> 🍻';
+}
+
+function animeBlocks(){
+
+    anime({
+        targets: '.block',
+        translateX: function(){
+        return anime.random(-800, 800);
+        },
+        translateY: function(){
+        return anime.random(-500, 500);
+        },
+        scale:function(){
+            return anime.random(1,3);
+        },
+        easing: 'linear',
+        duration: 5000,
+        delay: anime.stagger(10),
+        complete:animeBlocks,
+    })
+}
+animeBlocks();
+
+</script>
+</body>
+</html>

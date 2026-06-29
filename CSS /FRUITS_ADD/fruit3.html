@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Feed 3 </title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Danfo&family=Kablammo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fruit3.css">
+<script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+
+</head>
+
+<body>
+
+<main class="flagship">
+
+<div class="item active"style="--environment:#88C273">
+    <div class="highlight">Avocat    </div>
+    <img src="img/avocadoForegroundBlur.png" alt="avocado" class="earth">
+    <img src="img/avocadoSoda.png" alt="avocado_tree" class="pop">
+</div>
+
+
+<div class="item" style="--environment:#F95454">
+    <div class="highlight">Fraise</div>
+    <img src="img/strawberryForegroundBlur.png" alt="strawberry" class="earth">
+    <img src="img/strawberrySoda.png" alt="strawberry_tree" class="pop">
+</div>
+
+
+
+<div class="item"style="--environment:#FFA24C">
+    <div class="highlight">Orange</div>
+    <img src="img/orangeForegroundBlur.png" alt="orange" class="earth">
+    <img src="img/orangeSoda.png" alt="orange_tree" class="pop">
+</div>
+
+</main>
+
+<div id="btn">
+
+<button id="bear_left"> < </button>
+<button id="bear_right"> ></button>
+
+</div>
+
+<script>
+
+const main = document.querySelector('.flagship');
+const divItem  = document.querySelectorAll('.item'); 
+const btnLeft  = document.getElementById('bear_left');
+const btnRight = document.getElementById('bear_right');
+
+let active = 0;
+let counter = divItem.length;
+
+// divItem.lengh
+///[divItem, divItem, divItem]
+// divItem.lengh - 1
+///[divItem, divItem]
+// divItem.lengh - 2
+///[divItem]
+
+btnRight.onclick = () => {
+const item = document.querySelector(".active");
+item.classList.remove('active');
+
+if(active == counter.length -1){
+active = 0;
+divItem[active].classList.add('active');
+}
+else{
+active++;
+divItem[active].classList.add('active');
+}
+
+} //BTN_RIGHT.ONCLICK
+
+btnLeft.onclick = () => {
+const item = document.querySelector(".active");
+item.classList.remove('active');
+
+if(active == 0){
+    active = counter.length - 1;
+    divItem[active].classList.add('active');
+}else{
+    active--;
+    divItem[active].classList.add('active');
+}
+
+}
+
+
+
+
+</script>
+</body>
+</html>

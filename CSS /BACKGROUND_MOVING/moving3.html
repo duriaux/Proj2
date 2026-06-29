@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moving</title>
+
+<style>
+
+*{padding: 0;margin: 0; box-sizing: border-box;}
+
+body
+{
+position: relative;
+
+min-height: 100vh;
+
+display: grid;
+justify-content: center;
+align-items: center;
+overflow: hidden;
+}
+
+#box3
+{
+position: relative;
+
+display: grid;
+justify-content: center;
+align-items: center;
+
+z-index: 1000;
+
+}
+
+.stone{
+position: absolute;
+
+width: 20px;
+height: 20px;
+border-radius: 48% 52% 49% 51% / 67% 64% 36% 33% ;
+box-shadow: 
+-2px 2px 0px #a422e5,
+-4px 4px 0px #a422e5,
+-6px 6px 0px #a422e5,
+-8px 8px 0px #a422e5,
+-10px 10px 0px #a422e5,
+-18px 18px 20px rgba(0,0,0,0.5),
+-18px 18px 50px rgba(0,0,0,0.5);
+}
+
+</style>
+</head>
+<body>
+
+<div id="box3"></div>
+
+<script src="anime.min.js"></script>
+<script>
+
+const div = document.querySelector('#box3');
+
+for(var i = 0; i < 20; i++){
+const newDiv = document.createElement('div');
+newDiv.classList.add('stone');
+div.appendChild(newDiv);
+}
+
+function moveStone(){
+
+anime({
+targets: '.stone',
+translateX: function(){
+return anime.random(-400, 400);
+},
+translateY:function(){
+    return anime.random(-400, 400);
+},
+scale:function(){
+    return anime.random(3,1);
+},
+easing: 'linear',
+duration: 5000,
+delay: anime.stagger(10),
+complete: moveStone,
+})
+}
+moveStone();
+
+</script>
+
+</body>
+</html>

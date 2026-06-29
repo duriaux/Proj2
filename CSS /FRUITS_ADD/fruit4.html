@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruits IV</title>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Exile&family=Kablammo&family=Moon+Dance&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playwrite+ID+Guides&family=Playwrite+NL+Guides&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik+Glitch+Pop&family=Rubik+Moonrocks&family=Rubik+Wet+Paint&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">   
+
+<style>
+*{font-family:"Moon Dance",cursive;}
+body{position: static;}
+main{position: inherit;}
+
+.item{
+display:none;
+width: 100%;
+height: 100%;
+background-color: var(--bg);
+border: none;border-radius: none;
+outline: none; box-shadow:none;
+
+position: absolute;
+top: 0;
+left: 0;
+overflow: hidden;
+}
+#title{
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+
+font-size: 13em;
+font-weight: 900;
+text-align: center;
+
+background: linear-gradient(135deg, #3C23EE, #C3246E);
+background-clip: text;
+color: transparent;
+letter-spacing: 7px;
+z-index: 1;
+
+animation:appear 2s linear 1;
+}
+.item.active{
+display: block;
+}
+.fruit{
+width: 70%;
+object-fit: cover;
+
+
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+
+z-index: 3;
+
+animation:appear 5s linear 1;
+
+}
+.soda{
+width: 50%;
+object-fit: cover;
+
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+z-index: 2;
+
+animation:appear 11s linear 1;
+
+}
+
+#prev, #next{
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+
+width: 50px;
+height: 50px;
+border-radius: 50%;
+background: #eee9;
+border: 2px solid #eee9;
+
+display: flex;justify-content: center;align-items: center;
+
+font-size: 2.5em;
+color: #eee;
+
+z-index: 4;
+
+}
+#prev{
+left: 40px;
+}
+
+#next{
+right: 40px;
+}
+
+@keyframes appear {
+/*initial state*/
+from{top: 150%;}  
+}
+</style>
+</head>
+<body>
+<main>
+<div class="item active"  style="--bg:#EA3D41">
+<div id="title">StrawBerry</div>
+<img class="fruit" src="./img/strawberryForegroundBlur.png" alt="strawberry">
+<img class="soda" src="./img/strawberrySoda.png" alt="red soda">
+</div>
+
+<div class="item" style="--bg:#2D5643">
+<div id="title">Avocado</div>
+<img class="fruit" src="./img/avocadoForegroundBlur.png" alt="avocado">
+<img class="soda" src="./img/avocadoSoda.png" alt="green soda">
+</div>
+
+<div class="item" style="--bg:#E7A043">
+<div id="title">Orange</div>
+<img class="fruit" src="./img/orangeForegroundBlur.png" alt="orange">
+<img class="soda" src="./img/orangeSoda.png" alt="orange soda">
+</div>
+
+<div id="btn">
+<button id="prev"> < </button>
+<button id="next"> > </button>
+</div>
+
+</main>
+<script>
+let items = document.querySelectorAll('.item')
+let prev = document.querySelector('#prev')
+let next = document.querySelector('#next')
+
+let active = 0
+let itemsLength = items.length//3
+
+next.onclick = () => {
+items[active].classList.remove('active')
+active = active >=0 && active < itemsLength - 1? active + 1 : 0
+items[active].classList.add('active')
+}
+
+prev.onclick = () => {
+items[active].classList.remove('active')
+active = active <= 2 && active > 0? active - 1 : 2
+items[active].classList.add('active')
+}
+</script>
+</body>
+</html>

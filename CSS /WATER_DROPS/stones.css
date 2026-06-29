@@ -1,0 +1,277 @@
+*{margin: 0;padding: 0;box-sizing: border-box;}
+
+body
+{
+width: 100%;height: 100vh;background:#000;
+overflow: hidden;
+
+position: absolute;
+top: 50%;left: 50%;
+transform: translate(-50%, -50%);
+
+margin: 10px;
+
+}
+.crushedStoneBox
+{
+width: 100%;
+max-width: 920px;
+min-height: 96vh;
+
+
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+grid-template-rows: repeat(1, 1fr);
+grid-gap: 11px;
+}
+
+.crushedStoneBox .stonesFromAbove
+{
+grid-column: 1/2;
+grid-row: 1/1;
+background: yellow;
+
+display: grid;
+grid-template-columns: repeat(1, 1fr);
+grid-template-rows: repeat(2, 1fr);
+
+}
+
+/*****************droplet1******************/
+/*****************droplet1******************/
+
+.crushedStoneBox .stonesFromAbove .droplets1{
+width: 100%;height:100%;
+background: #fff;
+
+position: relative;
+
+grid-column: 1/1;
+grid-row: 1/2;
+
+}
+
+.crushedStoneBox .stonesFromAbove .droplets1 .stone{
+position: absolute;
+top:25%;left: 12%;
+transform: translate(-50%,-50%);
+
+width: 80px;height: 80px;
+border-radius:30% 70% 51% 49% / 30% 30% 70% 70%;
+background: transparent;
+box-shadow: 
+inset 10px 10px 10px rgba(0,0,0,0.05),
+15px 25px 10px rgba(0,0,0,0.1),
+15px 20px 20px rgba(0,0,0,0.05),
+inset -10px -10px 15px rgba(255,255,255,0.9);
+
+}
+
+.crushedStoneBox .stonesFromAbove .droplets1 .stone::before{
+content:'';
+position: absolute; 
+top: 30px;  
+left: 20px;  
+width: 20px;
+height: 20px;
+background:#b47272;
+border-radius: 50% 50% 50% 50% / 67% 68% 32% 33%;
+}
+.crushedStoneBox .stonesFromAbove .droplets1 .stone::after{
+content:'';
+position: absolute; 
+top: 15px;  
+left: 40px;  
+width: 10px;
+height: 10px;
+background:#ffffff;
+border-radius: 50% 50% 50% 50% / 67% 68% 32% 33%;
+}
+
+.crushedStoneBox .stonesFromAbove .droplets1 .stone:nth-child(2){
+transform:scale(0.7) translate(-60px,50px);
+border-radius: 50% 50% 50% 50% / 59% 60% 40% 41%; 
+}
+.crushedStoneBox .stonesFromAbove .droplets1 .stone:nth-child(3){
+transform:scale(0.6) translate(20px,5px);
+border-radius:67% 33% 35% 65% / 47% 43% 57% 53%;
+}
+.crushedStoneBox .stonesFromAbove .droplets1 .stone:nth-child(4){
+transform:scale(0.7) translate(50px,-80px) ;
+border-radius: 43% 57% 51% 49% / 58% 57% 43% 42%;
+}
+
+
+/*****************droplet2******************/
+/*****************droplet2******************/
+
+.crushedStoneBox .stonesFromAbove .droplets2{
+    width: 100%;height:100%;
+    background: #fff;
+    
+    position: relative;
+    
+    grid-column: 1/1;
+    grid-row: 2/2;
+
+}
+
+/***************droplets2**************************/
+
+.crushedStoneBox .stonesFromAbove .droplets2 .stone{
+    position: absolute;
+    top:57%;left: 3%;
+    transform: translate(-50%,-50%);
+    width: 80px;height: 80px;
+    border-radius:30% 70% 51% 49% / 30% 30% 70% 70%;
+    background: transparent;
+    box-shadow: 
+    inset 10px 10px 10px rgba(0,0,0,0.05),
+    15px 25px 10px rgba(0,0,0,0.1),
+    15px 20px 20px rgba(0,0,0,0.05),
+    inset -10px -10px 15px rgba(255,255,255,0.9);
+    
+    transform: rotate(263deg);
+    }
+    
+    .crushedStoneBox .stonesFromAbove .droplets2 .stone::before{
+    content:'';
+    position: absolute; 
+    top: 30px;  
+    left: 20px;  
+    width: 20px;
+    height: 20px;
+    background:#ffffff;
+    border-radius: 50% 50% 50% 50% / 67% 68% 32% 33%;
+    }
+    .crushedStoneBox .stonesFromAbove .droplets2 .stone::after{
+    content:'';
+    position: absolute; 
+    top: 15px;  
+    left: 40px;  
+    width: 10px;
+    height: 10px;
+    background:#ffffff;
+    border-radius: 50% 50% 50% 50% / 67% 68% 32% 33% ;
+    }
+    
+    .crushedStoneBox .stonesFromAbove .droplets2 .stone:nth-child(2){
+    transform:scale(0.7) translate(-10px,-120px);
+    border-radius: 50% 50% 50% 50% / 59% 60% 40% 41%; 
+   }
+    .crushedStoneBox .stonesFromAbove .droplets2 .stone:nth-child(3){
+    transform:scale(0.6) translate(100px,-85px);
+    border-radius:67% 33% 35% 65% / 47% 43% 57% 53%;
+    }
+    .crushedStoneBox .stonesFromAbove .droplets2 .stone:nth-child(4){
+    transform:scale(0.7) translate(110px,10px);
+    border-radius: 43% 57% 51% 49% / 58% 57% 43% 42%;
+    }
+
+/**************************************/
+/**************************************/
+/**************************************/
+/**************************************/
+
+.crushedStoneBox .stonesFromBelow
+{
+grid-column: 2/2;
+grid-row: 1/1;
+background: #707070;
+
+display: grid;
+grid-template-columns: repeat(1, 1fr);
+grid-template-rows: repeat(2, 1fr);
+
+margin-right: 20px;
+}
+
+.crushedStoneBox .stonesFromBelow .droplets3{
+grid-column: 1/1;
+grid-row: 1/2;
+
+background: #fff;
+
+position: relative;
+
+}
+.crushedStoneBox .stonesFromBelow .droplets3 .stone{
+position: absolute;
+top:5%;left: 78%;
+transform: translate(-50%,-50%);
+
+width: 80px;height: 80px;
+background:#fff;
+border-radius:30% 70% 51% 49% / 30% 30% 70% 70%;
+transform:rotate(-21deg);
+
+box-shadow: 
+inset 10px 10px 10px rgba(0,0,0,0.05),
+15px 25px 10px rgba(0,0,0,0.1),
+15px 20px 20px rgba(0,0,0,0.05),
+inset -10px -10px 15px rgba(255,255,255,0.9);
+
+}
+
+.crushedStoneBox .stonesFromBelow .droplets3 .stone::before{
+content: '';
+position: absolute;
+top: 30%;left: 30%;
+
+width: 20px;height: 20px;
+background: #f0f;
+border-radius: 59% 41% 55% 45% / 30% 30% 70% 70%;
+box-shadow: 
+inset 10px 10px 10px rgba(0,0,0,0.05),
+15px 25px 10px rgba(0,0,0,0.1),
+15px 20px 20px rgba(0,0,0,0.05),
+inset -10px -10px 15px rgba(255,255,255,0.9);
+
+
+}
+.crushedStoneBox .stonesFromBelow .droplets3 .stone::after{
+content: '';
+position: absolute;
+top: 30%;left: 65%;
+
+width: 12px;height: 12px;
+background: #f0f;
+border-radius: 59% 41% 55% 45% / 30% 30% 70% 70%;
+box-shadow: 
+inset 10px 10px 10px rgba(0,0,0,0.05),
+15px 25px 10px rgba(0,0,0,0.1),
+15px 20px 20px rgba(0,0,0,0.05),
+inset -10px -10px 15px rgba(255,255,255,0.9);
+
+}
+
+.crushedStoneBox .stonesFromBelow .droplets3 .stone:nth-child(2){
+transform: scale(0.65)rotate(40deg)translate(-154%, 91%);  
+border-radius:48% 52% 37% 63% / 45% 49% 51% 55%;
+box-shadow: 
+inset 10px 10px 10px rgba(0,0,0,0.05),
+15px 25px 10px rgba(0,0,0,0.1),
+15px 20px 20px rgba(0,0,0,0.05),
+inset -10px -10px 15px rgba(255,255,255,0.9);
+
+}
+.crushedStoneBox .stonesFromBelow .droplets3 .stone:nth-child(3){
+transform: scale(0.55)rotate(75deg)translate(64%, 156%);  
+border-radius:63% 37% 77% 23% / 27% 67% 33% 73%;
+box-shadow: 
+inset 10px 10px 10px rgba(0,0,0,0.05),
+15px 25px 10px rgba(0,0,0,0.1),
+15px 20px 20px rgba(0,0,0,0.05),
+inset -10px -10px 15px rgba(255,255,255,0.9);
+}
+.crushedStoneBox .stonesFromBelow .droplets3 .stone:nth-child(4){
+transform: scale(0.65)rotate(40deg)translate(94%, 140%);  
+border-radius:63% 37% 77% 23% / 45% 49% 51% 55%; 
+box-shadow: 
+inset 10px 10px 10px rgba(0,0,0,0.05),
+15px 25px 10px rgba(0,0,0,0.1),
+15px 20px 20px rgba(0,0,0,0.05),
+inset -10px -10px 15px rgba(255,255,255,0.9);
+}
+
+

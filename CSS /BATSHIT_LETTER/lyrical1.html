@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walking Sign(Signe de Marche)</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Protest+Guerrilla&display=swap');
+
+*{margin: 0;padding: 0;box-sizing: border-box;}
+
+body{
+    
+    width: 100vw;min-height:100vh;background: #000; display: flex;flex-direction:column;justify-content:center;align-items: center;text-align: center;
+    
+    
+
+}
+
+svg{width: 0;height: 0;}
+
+body .lyrical{
+font-family: "Protest Guerrilla", sans-serif;
+font-weight: 400;
+font-style: normal;
+color: #fff;
+font-size: 5em;
+letter-spacing: 41px;
+line-height: 100px;
+text-transform: capitalize;
+
+animation: spin 30s ease-in-out 1;
+/*animation: spin2 20s linear infinite;*/
+
+
+}
+.moving{
+font-family: Arial, Helvetica, sans-serif;
+font-weight: 400;
+font-style: normal;
+color: #fff;
+font-size: 2em;
+letter-spacing: 41px;
+line-height: 100px;
+text-transform: capitalize;
+
+
+    animation: spin 20 ease-in-out forwards;
+
+}
+
+@keyframes spin{
+0%{transform: translateX(-1000px);}
+100%{transform: translateX(0)};
+}
+
+@keyframes spin2 {
+0%{transform: rotate(0)scale(0);opacity: 0;}
+30%{transform: rotate(45deg)scale(0.2);opacity:.4;}
+50%{transform: rotate(120deg)scale(0.5);opacity:.7}
+75%{transform: rotate(360deg)scale(1);opacity:1}
+100%{transform: rotate(0)scale(0);opacity: 0;}
+}
+
+.knob{
+
+padding: 10px 15px;
+margin-top: -4px;
+background-image: linear-gradient(to right, orange, red);
+border-radius: 7px;
+
+font-size: 40px;
+cursor: pointer;
+color: white;
+opacity:.9;
+
+   
+animation: light 1.5s infinite;
+box-shadow: 0px 0px 20px -5px #693dc0;
+
+}
+
+@keyframes light{
+0% {
+    background-image: linear-gradient(to right, orange, red);
+
+}
+100% {
+    background-image: linear-gradient(to left, orange, red);
+
+}
+}
+.knob:active{
+background: #0f0;
+border: 10px solid purple;
+}
+
+
+
+
+
+#turbulenceOrFractalNoise{
+filter:url(#wavy);
+color: white;
+}
+
+</style>
+
+
+</head>
+<body>
+<div class="moving">
+    Bonjour
+</div>
+<div>
+<button class="knob" onclick="move()">active</button>
+</div>
+<svg>
+
+<filter id="wavy">
+
+<feTurbulence
+
+type="turbulence"
+baseFrequency="0.005"
+numOctaves="11"
+>
+
+</feTurbulence>
+
+<feDisplacementMap
+
+in="SourceGraphic"scale="50"
+in2="wavy"
+xChannelSelector = "R"
+yChannelSelector = "G"
+>
+</feDisplacementMap>
+
+</filter>
+
+</svg>
+
+<div  id="turbulenceOrFractalNoise">
+<h3 class="lyrical">SuperMat!</h3> 
+</div>
+
+<script>
+
+const div = document.querySelector('.moving');
+const btn = document.querySelector('.knob');
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LYRICAL MOVING</title>
+    
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik+Bubbles&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body{
+    min-height: 100vh;background: #000;
+    display: flex;justify-content: center;align-items: center;
+    text-align: center;
+    
+    /*CUSTOM*/
+    flex-wrap: wrap;
+    overflow: hidden;
+
+
+    /*THROWN*/
+    filter:url(#wavy);
+    /*THROWN*/
+}
+
+/*THROWN*/
+svg{
+  width: 0;height: 0; 
+}
+
+/*THROWN*/
+
+body .lyric{
+font-family: sans-serif;
+font-style:normal;
+color:#ffffff;
+font-size: 4em;
+text-transform:capitalize;
+letter-spacing: 7px;
+line-height: 70px;
+
+animation: spin 20s linear infinite;
+    
+}
+
+@keyframes spin {
+0%{transform: rotate(360deg);}
+100%{transform: rotate(0);}
+
+}
+
+</style>
+</head>
+<body >
+
+
+
+<svg>
+
+<filter id="wavy">
+
+<feTurbulence 
+
+type="turbulence"
+ baseFrequency="0.005" 
+ numOctaves="5">
+
+</feTurbulence>
+
+<feDisplacementMap
+
+ in="SourceGraphic" 
+ in2="wavy"
+scale="50" 
+xChannelSelector="R" 
+yChannelSelector="G">
+
+</feDisplacementMap>
+
+</filter>
+
+</svg>
+
+<h2 class="lyric"> good morning,<br> my friend!</h2>
+
+
+</body>
+</html>

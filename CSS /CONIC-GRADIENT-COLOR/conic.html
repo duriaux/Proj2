@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conic Gradient</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Danfo&family=Doto:wght@100..900&family=Kablammo&family=Rubik+Moonrocks&family=Rubik+Wet+Paint&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+<style>
+*{margin: 0;padding: 0;box-sizing: border-box;
+font-family: "Rubik Moonrocks", sans-serif;
+font-weight: 400;
+font-style: normal;
+}
+
+body{
+min-height: 100vh;
+flex-wrap: wrap;display: flex;
+justify-content: center;
+align-items: center;background: #25252b;
+}
+
+.box{
+width: 650px;
+height: 200px;
+border-radius: 20px;
+
+
+background:repeating-conic-gradient(
+from var(--a),
+#ff2770 0%,
+#ff2770 5%,
+transparent 5%,
+transparent 40%,
+#ff2770 50%);
+
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+
+
+
+
+color: #fff;
+font-size: 2.0em;
+font-weight: 900;
+letter-spacing: 1px;
+
+z-index: -1;
+
+animation: animate 7s linear infinite;
+}
+
+@property --a{
+syntax:'<angle>';inherits:false;initial-value:0deg;
+}
+@keyframes animate{
+0%{--a:0deg;}
+
+100%{--a:360deg;}
+}
+
+.box::before{
+content: '';
+position: absolute;
+top:0;
+left:0;
+
+width: 100%;
+height: 100%;
+border-radius: 20px;
+background: repeating-conic-gradient(
+from var(--a),
+#45f3ff 0%,
+#45f3ff 5%,
+transparent 5%,
+transparent 40%,
+#45f3ff 50%
+);
+animation: animate 4s linear infinite;
+animation-delay:-1s;
+
+z-index: -1;
+}
+.box::after{
+content: '';
+position: absolute;
+inset: 8px;
+border-radius: 20px;
+background: #2b2b39;
+border: 8px solid #25252b;
+z-index: -1;
+}
+
+
+/***********FADE*************/
+/***********FADE*************/
+/***********FADE*************/
+.good{
+width: 160px;height: 60px;
+margin-right: 20px;
+
+
+}
+.major{
+    width: 180px;height: 60px;
+    
+    transform: translateY(17px);
+    transform: translateX(4px);
+    
+}
+
+
+.root{
+width: 160px;height: 60px;
+margin-left: 20px;
+
+transform: translateY(1px);
+transform: translateX(11px);
+
+}
+
+
+.fade1{
+animation: fade1 30s ease-in-out 1;
+}
+.fade2{
+    animation: fade2 40s ease-in-out 1;
+    
+}
+.fade3{
+    animation: fade3 50s ease-in-out 1;
+
+}
+
+
+@keyframes fade1 {
+0%{opacity: 0.0;}
+0%{opacity: 0.0;}
+10%{opacity: 0.0;}
+20%{opacity: 0.0;}
+30%{opacity: 0.4;}
+50%{opacity: 0.5;}
+60%{opacity: 0.6;}
+70%{opacity: 0.7;}
+80%{opacity: 0.8;}
+90%{opacity: 0.9;}
+100%{opacity: 1;}
+}
+@keyframes fade2 {
+0%{opacity: 0.0;}
+0%{opacity: 0.0;}
+10%{opacity: 0.0;}
+20%{opacity: 0.0;}
+30%{opacity: 0.0;}
+50%{opacity: 0.0;}
+60%{opacity: 0.0;}
+70%{opacity: 0.7;}
+80%{opacity: 0.8;}
+90%{opacity: 0.9;}
+100%{opacity: 1;}
+}
+@keyframes fade3 {
+0%{opacity: 0.0;}
+0%{opacity: 0.0;}
+10%{opacity: 0.0;}
+20%{opacity: 0.0;}
+30%{opacity: 0.0;}
+50%{opacity: 0.0;}
+60%{opacity: 0.0;}
+70%{opacity: 0.0;}
+80%{opacity: 0.0;}
+90%{opacity: 0.9;}
+100%{opacity: 1;}
+}
+
+</style>
+</head>
+<body>
+<div class="box">
+<div class="good square1 fade1">✅Célia</div> 
+<div class="major square2 fade2"> 🎉Major</div>
+<div class="root square3 fade3">Root!🧐</div>
+ </div>
+</body>
+</html>

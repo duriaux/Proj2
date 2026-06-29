@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billboard III</title>
+
+<style>
+*{
+margin: 0;padding: 0;box-sizing: border-box;
+}
+body{
+min-height: 100vh;
+background: url('../img/liquid-cheese.svg');
+background-repeat: no-repeat;
+background-size: cover;
+background-attachment: fixed;
+
+font-family: fantasy,sans-serif;
+
+display: grid;
+place-items: center;
+
+}
+section{
+display: flex;
+justify-content: center;
+align-items: center;
+
+position: relative;
+}
+ul{
+position: relative;   
+}
+
+ul li{
+list-style-type:none;
+position: relative;
+}
+
+.color1{--clr:brown;}
+.color2{--clr: blue;}
+.color3{--clr: green;}
+.color4{--clr: red;}
+.color5{--clr: orange;}
+
+ul li a{
+font-size: 4em;
+letter-spacing:90px;
+text-decoration:none;
+text-transform: uppercase;
+font-weight: bolder;
+font-style: oblique;
+line-height: 85px;
+
+
+color:transparent;
+-webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+
+position:relative;
+
+}
+ul li a::before{
+content:attr(data-text);
+
+border-right:20px solid var(--clr);
+
+position: absolute;
+width: 0%;
+
+
+color:var(--clr);
+-webkit-text-stroke: 1px var(--clr);
+overflow: hidden;
+
+transition: 5s ease-in-out;
+
+}
+
+ul li a:hover::before{
+
+width: 100%;
+-webkit-text-stroke: 1px var(--clr);
+filter:drop-shadow(0px 10px 20px);
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<section>
+
+<ul>
+<li class="color1">
+<a href="#" data-text="&nbsp;Bom">&nbsp;Bom&nbsp;</a>
+</li>
+
+<li class="color2">
+<a href="#" data-text="&nbsp;Fim">&nbsp;Fim&nbsp;</a>
+</li>
+
+<li class="color3">
+<a href="#" data-text="&nbsp;de">&nbsp;de&nbsp;</a>
+</li>
+
+<li class="color4">
+<a href="#" data-text="&nbsp;Semana">&nbsp;Semana&nbsp;</a>
+</li>
+
+<li class="color5">
+<!-- <a href="#" data-text="&nbsp;😉">&nbsp;😎&nbsp;</a>
+</li>-->
+
+</ul>
+
+</section>
+</body>
+</html>

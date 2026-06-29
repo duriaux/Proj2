@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tea V</title>
+</head>
+<style>
+
+:root{
+--wo: #f4a261;
+--so: #f77f00;
+--wso:#ff9d0b;
+}
+
+*{margin: 0;padding: 0;box-sizing: border-box;}
+
+body{
+min-height: 100vh;background: #707070;display: flex;justify-content: center;align-items: center;
+transform: translateX(-12px);
+
+
+}
+.container{
+position: relative;
+top:150px;
+
+}
+.plate{
+width: 500px;
+height: 200px;
+border-radius: 50%;
+background: linear-gradient(to left, var(--wo),var(--so));
+
+position:absolute;
+left:50%;
+bottom: -350px;
+
+
+transform: translateX(-22px);
+}
+.plate::before{
+content: '';
+
+position: absolute;
+inset:12px;
+border-radius: 50%;
+background: linear-gradient(to right, var(--wo),var(--so));
+}
+.plate::after{
+content: '';
+position: absolute;
+inset:30px;
+border-radius: 50%;
+background: radial-gradient(rgba(0,0,0,0.2) 25%, transparent, transparent);
+}
+
+.container .cup{
+position: absolute;
+top:90px;
+width: 320px;height: 200px;
+background-image: linear-gradient(to right, var(--wo),var(--wso));
+border-bottom-left-radius: 45%;
+border-bottom-right-radius: 45%;
+
+transform: translateX(62px);
+
+
+
+}
+
+/*SIBLINGS*/
+.container .cup .top{
+width: 100%;
+height: calc(100% - 70%);/*60px*/
+border-radius: 50%;
+background-image: linear-gradient(to right, var(--wo),var(--so));
+
+position: absolute;
+top: -30px;
+left:0;
+}
+ /*SIBLINGS*/
+.container .cup .handle{
+position: absolute;
+top: 30px;
+left:85%;
+
+width: 100px;
+height: 70px;
+border-radius: 50%;
+
+border-left:11px solid transparent;
+border-right: 11px solid var(--so);
+border-bottom: 11px solid var(--so);
+border-top: 11px solid transparent;
+
+transform: rotate(-65deg);
+
+z-index: -1;
+
+}
+
+.vapour{
+position: relative;
+
+display: flex;
+
+padding-inline: 10px;
+
+z-index: 1;
+
+}
+ .vapour span{
+position: relative;
+bottom:50px;
+
+min-width: 8px;
+height: 120px;
+background: #fff;
+border-radius: 50%;
+
+margin: 0 2px 50px;
+display: block;
+
+
+}
+
+.container .cup .top .circle{
+position: absolute;
+top: 5px;
+left:10px;
+
+width: 300px;/*total: 320px*/
+height: 55px;
+border-radius: 50%;
+background:linear-gradient(to right,var(--so), var(--wo));
+
+box-sizing: border-box;
+overflow: hidden;
+
+}
+
+.container .cup .top .circle .tea{
+width: 100%;height: 100%;border-radius: 50%;
+background: #000;
+
+position: absolute;
+top: 20px;
+left: 0;
+}
+
+/*VAPOUR*/
+.container .cup .top .vapour{
+position:relative;
+padding-inline: 20px;
+
+display: flex;
+z-index: 1;
+
+
+}
+.container .cup .top  .vapour span{
+    position: relative;
+    
+    width: 10px;height: 120px;
+    border-radius: 50%;
+    background: #fff;
+/*background:linear-gradient(to right,#f9f9f9,#d9d9d9);
+*/
+    display: block;
+    margin: 0 2px 50px;
+
+    
+   
+
+animation: smoke 10s linear infinite;
+animation-delay: calc(var(--i) * -0.7s);
+opacity:0;
+filter:blur(5px);
+}
+@keyframes smoke {
+0%{opacity: 0;transform: translateY(0);scale(.5);}   
+15%{opacity:1;}   
+50%{transform: translateY(-150px)scale(3);}   
+75%{opacity:0}   
+100%{transform: translateY(-300px)scale(9);}   
+  
+}
+
+</style>
+<body>
+
+<div class="container">
+
+<div class="plate"></div>
+
+<div class="cup">
+
+<div class="top">
+    <div class="vapour">
+        <span style="--i:3"></span>
+        <span style="--i:7"></span>
+        <span style="--i:11"></span>
+        <span style="--i:18"></span>
+        <span style="--i:11"></span>
+        <span style="--i:7"></span>
+        <span style="--i:19"></span>
+        <span style="--i:5"></span>
+        <span style="--i:4"></span>
+        <span style="--i:13"></span>
+        <span style="--i:11"></span>
+        <span style="--i:17"></span>
+        <span style="--i:7"></span>
+        <span style="--i:12"></span>
+        <span style="--i:10"></span>
+        <span style="--i:5"></span>
+        <span style="--i:8"></span>
+        <span style="--i:11"></span>
+        <span style="--i:1"></span>
+        <span style="--i:8"></span>
+    </div>
+
+
+
+<div class="circle">
+
+<div class="tea"></div>
+
+</div>
+
+</div> <!--top--> 
+
+<div class="handle"></div>
+
+</div><!--cup-->
+
+</div> <!--container-->
+
+
+</body>
+</html>

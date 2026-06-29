@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Drop II</title>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<style>
+*{
+ padding: 0;margin: 0;box-sizing: border-box;
+}
+body{
+background: #eee;
+min-height: 100vh;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+}
+.drop{
+  width: 200px;
+  height: 200px; 
+  border-radius: 50%;
+  box-shadow:
+
+inset 10px 10px 10px rgba(0, 0, 0, 0.05),
+
+15px 25px 10px rgba(0, 0, 0, 0.05),
+15px 20px 20px rgba(0, 0, 0, 0.05),
+
+inset -10px -10px 15px rgba(255, 255, 255, 0.9);
+
+
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+
+}
+.drop:before{
+content:'';
+width: 20px;
+height: 20px;
+border-radius: 50%;
+background: #fff;
+
+position: absolute;
+top: 40px;
+left: 45px;
+
+}
+.drop:after{
+    content:'';
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: #ffffffcc;
+
+position: absolute;
+top: 30px;
+left: 70px;
+}
+
+.drop ion-icon{
+        font-size: 5em;
+        color: #000;
+        filter: drop-shadow(10px 5px 1px rgba(128, 128, 128, 0.217));
+    }
+
+
+
+</style>
+</head>
+<body>
+    <div class="drop">
+        <ion-icon name="logo-chrome"></ion-icon>
+    </div>
+</body>
+</html>

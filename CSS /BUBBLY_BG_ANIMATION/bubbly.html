@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubbly Bg Animation</title>
+</head>
+<style>
+
+/*DISPENSABLE ELEM*/
+*{margin: 0;padding: 0;box-sizing: border-box;}
+
+/*DISPENSABLE ELEM*/
+body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    
+    overflow: hidden;
+}
+
+.container{
+position: relative; 
+display: flex;
+flex-wrap: wrap;
+
+/*DISPENSABLE FIELDS*/
+width: 100%;
+min-height: 100vh;
+justify-content: center;
+align-items: center;
+}
+
+.container span{
+position: relative;
+min-width: 20px;
+min-height: 20px;
+
+/*DISPENSABLE FIELDS*/
+border-radius: 50%;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.container span::before{
+content: '';
+position: absolute;
+top:0;
+left:0;
+
+width: 100%;
+height: 100%;
+border-radius: 50%;
+
+/*centered fixed background*/
+background: url('../img/cloud.jpg');
+background-position: center;
+background-size: cover;
+background-attachment: fixed;
+
+/*EFFECT*/
+transition: 4s;
+opacity:0;
+
+/*DISPENSABLE FIELD*/
+pointer-events:none;
+
+}
+.container span:hover::before{
+/*HOVER INCREASES 1000 TIMES W&H*/
+width: 1000%;
+height: 1000%;
+
+/*HOVER BREAKS EFFECTS FROM 'BEFORE'*/
+transition: 0s;
+opacity: 1;
+pointer-events: auto;
+}
+
+h1{
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+
+color: #fff;
+font-size: 80px;
+font-family: 'Courier New', Courier, monospace;
+z-index: 2;
+
+}
+
+</style>
+<body>
+<h1>Bonjour! </h1>
+<section class="container"></section>
+<script>
+
+
+for(let i = 1; i <= 2700; i++) {
+
+let spanJs = document.createElement('span');
+document.querySelector('.container').appendChild(spanJs);
+
+}
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circular IV</title>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Danfo&family=Doto:wght@100..900&family=Kablammo&family=Rubik+Glitch+Pop&family=Rubik+Moonrocks&family=Rubik+Wet+Paint&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Danfo&family=Doto:wght@100..900&family=Kablammo&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Rubik+Glitch+Pop&family=Rubik+Moonrocks&family=Rubik+Wet+Paint&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+
+
+<!--
+
+-->
+<style>
+
+*{margin: 0;padding: 0;box-sizing: border-box;
+font-family: "Rubik Glitch Pop", system-ui;
+
+font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+}
+
+
+
+body{
+width: 100%;
+min-height: 100vh;
+
+background: repeating-conic-gradient(
+from 220deg,
+orange 0%,
+orange 5%,
+red 5%,
+red 40%,
+orange 50%
+);
+overflow: hidden;
+
+}
+
+/*.wrapper{
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+*/
+
+.lyrics{
+position: relative;
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+text-align: center;
+}
+.lyrics.active{
+opacity: 1;
+
+}
+
+.lyrics .toggle{
+position: absolute;
+
+width: 100px;height: 100px;border-radius: 50%;
+border: 4px solid red;
+background: yellow;
+
+display: flex;
+justify-content: center;
+align-items: center;
+text-align: center;
+
+cursor: pointer;
+font-size: 75px;
+color: red;
+
+transition: 45s;
+/*transition: 1s;*/
+
+}
+
+.lyrics .toggle.active{
+    transform: rotate(7000deg);
+    /*transform: rotate(360deg);*/
+    background: red;
+    border: 4px solid yellow;
+    color: yellow;
+
+
+}
+.lyrics li{
+position: absolute;
+left: 10px;
+
+width: 80px;height: 80px;border-radius: 50%;
+border: 4 solid red;
+background: yellow;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+font-size: 45px;
+text-transform: uppercase;
+transform-origin: 335px;
+/*transform: rotate(calc(205deg / 8  * var(--i)))translateX(170px);*/
+transform: rotate(calc(360deg / 10  * var(--i)))translateX(140px);
+
+transition: 1s;
+transition-delay:calc(5s * var(--i));
+
+pointer-events:none;
+scale:0;
+}
+ .lyrics.active li{
+pointer-events:initial;
+scale:1;
+
+cursor: pointer;
+
+
+
+}
+.lyrics li a{
+width: 60px;height: 60px;
+border-radius: 50%;
+
+position: absolute;
+top: 50%;left: 50%;
+transform: translate(-50%, -50%);
+
+
+
+background: red;
+
+/*
+ALERT: FONT COLOR DOESN'T WORK...
+*/
+color: #fff;
+
+transition: 0.9s;
+
+}
+
+.lyrics li.active a{
+
+    background: transparent;
+    border: 4px solid red;
+    color: red;
+    
+    /*
+    ALERT: FONT COLOR DOESN'T WORK...
+    color: blue;*/
+
+    /*CUSTOM SPECIAL EFFECT*/
+    /*transform: rotate(calc(360deg / -8 * var(--i)));*/
+
+}
+
+
+
+
+
+</style>
+<!--******************************-->
+<!--******************************-->
+<!--******************************-->
+<!--******************************-->
+</head>
+<body>
+
+<ul class="lyrics">
+<div class="toggle"><ion-icon name="reload-circle-outline"></ion-icon></div>
+<li style="--i:0"><a href="#"></a>B</li>
+<li style="--i:1"><a href="#"></a>R</li>
+<li style="--i:2"><a href="#"></a>O</li>
+<li style="--i:3"><a href="#"></a>L</li>
+<li style="--i:4"><a href="#"></a>U</li>
+<li style="--i:5"><a href="#"></a>C</li>
+<li style="--i:6"><a href="#"></a>I</li>
+<li style="--i:7"><a href="#"></a>U</li>
+<li style="--i:8"><a href="#"></a>S</li>
+<li style="--i:9"><a href="#"></a>!</li>
+</ul>
+
+
+
+
+
+
+<script>
+let ul = document.querySelector('.lyrics');
+let divToggle = document.querySelector('.toggle');
+let liTag = document.querySelectorAll('li');
+
+divToggle.onclick = () => {
+divToggle.classList.toggle('active');
+ul.classList.toggle('active');
+console.log("irritating...")
+}
+
+liTag.forEach(li => li.addEventListener('click',function(){
+
+//liTag.forEach(l => l.classList.remove('active'));
+
+this.classList.add('active');
+///this.classList.toggle('active');
+}));
+
+
+</script>
+</body>
+</html>

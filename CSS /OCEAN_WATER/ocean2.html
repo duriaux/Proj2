@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean2</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Danfo&family=Doto:wght@100..900&family=Kablammo&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik+Glitch+Pop&family=Rubik+Moonrocks&family=Rubik+Wet+Paint&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin: 0;padding: 0;box-sizing: border-box;
+font-family:"Poppins", sans-serif;
+font-weight: 300;
+}
+
+
+.wave2{
+position: relative;
+
+width: 100%;height: 100vh;background: #d51e1e;
+display: flex;flex-wrap: wrap;justify-content: center;align-items: center;overflow: hidden;
+
+}
+.wave2 h2{
+    position: absolute;
+    font-size: 26vw;
+    font-weight: 900;
+    letter-spacing: 20px;
+}
+.wave2 .water2:nth-child(1){
+color: #fff;
+opacity: 1;
+
+text-shadow: 
+-2px 2px 0px #183954,
+-4px 4px 0px #183954,
+-6px 6px 0px #183954,
+-8px 8px 0px #183954,
+-18px 18px 20px rgba(0,0,0,0.5),
+-18px 18px 50px rgba(0,0,0,0.5);
+}
+.wave2 .water2:nth-child(2){
+color:#2196F3;
+opacity:0.5;
+
+animation: life 3s ease-in-out infinite;
+}
+.wave2 .water2:nth-child(3){
+color:#2196F3;
+opacity:0.5;
+animation: life 6s ease-in-out infinite;
+}
+.wave2 .water2:nth-child(4){
+color:#2196F3;
+opacity:1;
+animation: life 4s ease-in-out infinite;
+}
+
+
+
+
+@keyframes life{
+
+0%{
+    clip-path: polygon(0 46%, 16% 45%, 34% 52%, 50% 61%, 68% 65%, 85% 61%, 100% 53%, 100% 100%, 10% 100%);
+}
+50%{
+    clip-path: polygon(0% 59%, 18% 67%, 36% 70%, 51% 66%, 66% 56%, 82% 49%, 100% 45%, 100% 100%, 0% 100%);
+}
+
+100%{
+    clip-path: polygon(0 46%, 16% 45%, 34% 52%, 50% 61%, 68% 65%, 85% 61%, 100% 53%, 100% 100%, 10% 100%);
+}
+
+}
+
+
+
+</style>
+
+</head>
+<body>
+ 
+<div class="wave2">
+
+<h2 class="water2">Wave</h2>
+<h2 class="water2">Wave</h2>
+<h2 class="water2">Wave</h2>
+<h2 class="water2">Wave</h2>
+
+
+
+</div>
+    
+</body>
+</html>

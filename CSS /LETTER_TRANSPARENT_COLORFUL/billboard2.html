@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billboard II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Moonrocks&display=swap" rel="stylesheet">
+
+<style>
+*{margin: 0;padding: 0;box-sizing: border-box;}
+
+body{background-image: url('../img/protruding-squares.svg');}
+
+.c1{--clr:purple;}
+.c2{--clr:red;}
+.c3{--clr:orange;}
+.c4{--clr:green;}
+.c5{--clr:blue;}
+
+section{
+width: 100vw;min-height: 100vh;display: flex;justify-content: center;align-items: center; 
+position: relative;
+}
+
+ul{position:relative;display: flex;flex-direction: column;gap:30px;}
+
+ul li {position:relative; list-style-type:none;}
+
+ul li a{
+font-family: "Rubik Moonrocks", sans-serif;
+font-weight: 500px;
+font-style: normal; 
+text-decoration: none;
+letter-spacing: 100px;
+text-transform: uppercase;
+font-size: 4em;
+
+color: transparent;
+-webkit-text-stroke: 1px rgba(255, 255, 255, 0.361);
+
+position: relative;
+}
+
+ul li a::before{
+content:attr(data-text);
+
+border-right:10px solid var(--clr);
+-webkit-text-stroke: 1px yellow ;/*var(--clr)*/
+width: 0%;
+
+color:var(--clr);
+
+
+position: absolute;
+
+overflow: hidden;
+transition: 11s linear;
+
+}
+
+ul li a:hover::before{
+/*EFFECT*/
+width: 80%;
+filter:drop-shadow(0px 0px 20px);
+-webkit-text-stroke: 5px var(--clr);
+}
+
+section .question{
+position: relative;
+
+text-align: center;
+
+font-size: 3em;
+color: #3df;/*#00fe77*/
+-webkit-box-reflect:below -0.46em linear-gradient(transparent,rgba(0, 0, 0, 0.155));/*#0004*/
+}
+</style>
+</head>
+<body>
+<section>
+    
+<ul>
+
+<li class="c1"><a href="#" data-text="&nbsp;Buen">&nbsp;Buen&nbsp;</a></li>
+<li class="c2"><a href="#" data-text="&nbsp;Día">&nbsp;Día&nbsp;</a></li>
+<li class="c3"><a href="#" data-text="&nbsp;😉">&nbsp;😎&nbsp;</a></li>
+<li class="c4"><a href="#" data-text="&nbsp;Super">&nbsp;Super&nbsp;</a></li>
+<li class="c5"><a href="#" data-text="&nbsp;Mat">&nbsp;Mat&nbsp;</a></li>
+
+</ul>
+
+</section>
+
+<section>
+
+<h1 class="question">HOW ARE YOU!?</h1>
+
+</section>
+
+</body>
+</html>

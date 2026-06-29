@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Text</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+*{margin: 0;padding: 0;box-sizing: border-box;font-family: 'Roboto';}
+
+section{min-height: 100vh;background: #000; position: relative; display: flex;justify-content: center;align-items: center; overflow: hidden;}
+
+.text{
+position: relative;
+text-align: center;
+
+color:#0f0;
+font-weight: 500;
+font-size: 2.1em;
+-webkit-box-reflect:above -0.46em linear-gradient(transparent, #004);
+}
+
+section .text span{
+display: inline-block;
+}
+    </style>
+</head>
+<body>
+    <section>
+        <h1 class="text">Bonjour, Racine Majeure Célia!</h1>
+    </section>
+
+<script src="anime.min.js"></script>
+
+<script>
+
+const text = document.querySelector('.text');
+text.innerHTML = text.textContent.replace(/\S/g,"<span>$&</span>");
+
+
+
+
+
+// fend off looping...
+anime.timeline({loop:false})
+//optional: anime.timeline(empty);
+.add
+({
+    targets: '.text span',
+    translateY: [-600, 0], //[start value, end value]
+    scale:[10, 1],         //[start value, end value]
+    opacity:[0, 1],  
+          //[start value, end value]
+    easing: 'easeOutExpo',
+    duration: 1500,
+    delay: anime.stagger(300)        // 1.5seconds
+})
+
+
+.add({
+targets:'.text span',
+translateX: [0,-1000],
+scale: [1,1],
+opacity: [1, 0],
+easing: "easeOutExpo",
+duration: 2000,
+delay: anime.stagger(300)
+})
+
+
+.add({
+targets: '.text span',
+translateX: [1000, 0],
+scale: [1, 1],
+opacity: [0, 1],
+easing: 'easeOutExpo',
+duration: 2000,
+delay: anime.stagger(300)
+})
+
+
+.add({
+targets: '.text span',
+translateX: [0, 0],
+scale: [1, 50],
+opacity: [1, 0],
+easing: 'easeOutExpo',
+duration: 2000,
+delay: anime.stagger(300)
+})
+
+
+
+</script>
+
+</body>
+</html>

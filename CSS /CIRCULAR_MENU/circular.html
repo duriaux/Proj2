@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale='1.0'">
+    <title>Mockumentary Circular Menu</title>
+<style>
+
+*{margin: 0;padding: 0;box-sizing: border-box;}
+
+body{min-height: 100vh;display: flex;flex-wrap: wrap; justify-content: center;align-items: center;background: #707070;}/*#222326*/
+
+.menu{width: 300px;height: 300px;background: #b04747;
+position: relative;display: flex;justify-content: center;align-items: center;}
+
+.menu .toggle{
+width: 55px;height: 55px;
+border-radius: 50%;
+border: 2px solid #0f0;
+
+/*PLACEBO EFFECT*/
+position: absolute;
+/*ion-icon positioning*/
+display: flex;justify-content: center;align-items: center;
+
+/*ion-icon appearence*/
+color:#0f0;
+cursor: pointer;
+font-size: 3em;
+
+transition: 0.9s;
+}
+
+.menu .toggle ion-icon{
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);
+
+}
+
+
+
+.menu .toggle.active{
+color: #707070;/*#222327*/
+background: #0f0;
+
+transform: rotate(315deg);
+
+}
+
+.menu li{
+/*OPTIONAL*/
+position:absolute;
+left: 10px;
+
+width: 55px;height: 55px;
+border-radius: 50%;
+border: 2px solid #0f0;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+
+list-style-type: none;
+
+/*EFFECT*/
+transform-origin: 140px;
+pointer-events:none;
+scale:0;
+transform:rotate(calc(360deg/8 * var(--i)))  translateX(30px);
+transition: 0.9s;
+transition-delay: calc(0.4s * var(--i));
+
+}
+
+.menu.active li{
+scale:1;
+pointer-events: initial;
+}
+
+
+
+
+.menu li a{
+width: 45px;height: 45px;
+border-radius: 50%;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+/*ion-icon appearencepointer-events:none;
+scale:0;*/
+color: #0f0;
+font-size: 1.75em;
+
+transition: 0.9s;
+transform: rotate(calc(360deg / - 8 * var(--i)));
+
+}
+
+.menu li.active a{
+background:#0f0;
+color: #707070;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<ul class="menu">
+    
+    <div class="toggle"><ion-icon name="add-outline"></ion-icon></div>
+
+    <!--(li[style="--i:0"]>a)*8-->
+    <li style="--i:0"><a href="#"><ion-icon name="home-outline"></ion-icon></a></li>
+    <li style="--i:1"><a href="#"><ion-icon name="person-outline"></ion-icon></a></li>
+    <li style="--i:2"><a href="#"><ion-icon name="settings-outline"></ion-icon></a></li>
+    <li style="--i:3"><a href="#"><ion-icon name="mail-outline"></ion-icon></a></li>
+    <li style="--i:4"><a href="#"><ion-icon name="videocam-outline"></ion-icon></a></li>
+    <li style="--i:5"><a href="#"><ion-icon name="key-outline"></ion-icon></a></li>
+    <li style="--i:6"><a href="#"><ion-icon name="game-controller-outline"></ion-icon></a></li>
+    <li style="--i:7"><a href="#"><ion-icon name="camera-outline"></ion-icon></a></li>
+
+</ul>
+
+<!--ION ICON SITE-->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+<script>
+let menu = document.querySelector('.menu');//ul.menu
+let menuToggle = document.querySelector('.toggle');//ul>div.toggle
+let list = document.querySelectorAll('li');
+
+menuToggle.onclick = () => {
+
+menuToggle.classList.toggle('active');
+menu.classList.toggle('active');    
+}
+
+list.forEach(item => item.addEventListener('click',
+
+function(){
+
+list.forEach(i =>
+//PARAMETER 'FOR' REPRESENTS THE 
+//'TAG LI' OF THE CURRENT MOMENT
+i.classList.remove('active'));
+
+//'THIS': IT REPRESENTS ANY TAG 'LI'
+this.classList.add('active');
+
+}));
+
+
+
+</script>  
+</body>
+</html>

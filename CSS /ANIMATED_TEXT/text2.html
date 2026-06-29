@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novelty Animated</title>
+    
+<!--
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+DE+Grund:wght@100..400&display=swap" rel="stylesheet">
+    
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+-->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+DE+Grund:wght@100..400&display=swap');
+        
+*{
+margin: 0;margin: 0;box-sizing: border-box;
+font-family: "Playwrite DE Grund", cursive;
+/*font-weight: 900;
+font-style: normal;*/
+
+}
+
+body{
+position: relative;
+background-color: #ffffff;
+background: #000;
+}
+
+div{
+position: absolute;
+top: 10px; left: 10px;
+}
+div span{
+font-size: 6em;
+}
+
+section{min-height: 100vh; position: relative; display: flex;justify-content: center;align-items: center; overflow: hidden;}
+
+.animeH1
+{
+position: relative;
+text-align: center;
+
+color: #0f0;
+font-weight: 900;
+font-size: 6.1em;
+text-transform: capitalize;
+
+-webkit-box-reflect:below -0.46em linear-gradient(transparent, #004);
+
+}
+section .animeH1 span{position: relative; display: inline-block;}
+    </style>
+
+</head>
+
+<body>
+    
+<div>
+    <span style="color: #ff0000">O</span><span style="color: #ff7f00">P</span><span style="color: #ffff00">A</span><span style="color: #00ff00">!</span>
+</div>
+
+<section>
+<h1 class="animeH1">Francyelle!</h1>
+</section>
+
+<script src="anime.min.js"></script>
+
+<script>
+
+animeH1 = document.querySelector('.animeH1');
+animeH1.innerHTML = animeH1.textContent.replace(/\S/g,"<span>$&</span>");
+
+anime.timeline({loop:false})
+
+/*.add({
+targets: '.animeH1 span',
+translateY: [-600, 0],
+scale: [10, 0],
+opacity:[0, 1],
+easing: 'easeOutExpo',
+duration: 1500,
+delay: anime.stagger(300)
+
+})
+
+
+
+
+.add({
+targets:'.animeH1 span',
+translateX: [0,-1000],
+scale: [1,1],
+opacity: [1, 0],
+easing: "easeOutExpo",
+duration: 2000,
+delay: anime.stagger(300)
+})
+*/
+.add({
+targets: '.animeH1 span',
+translateX: [2000, 0],
+scale: [20, 1],
+opacity: [0, 1],
+easing: 'easeOutExpo',
+duration: 11000,
+delay: anime.stagger(5500)
+})
+
+/*.add({
+targets: '.animeH1 span',
+translateX: [0, 0],
+scale: [1, 50],
+opacity: [1, 0],
+easing: 'easeOutExpo',
+duration: 2000,
+delay: anime.stagger(300)
+})
+
+*/
+
+</script>
+</body>
+</html>

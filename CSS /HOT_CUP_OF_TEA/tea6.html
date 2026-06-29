@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tea 6</title>
+
+<style>
+*{margin: 0; padding: 0; box-sizing: border-box;}
+
+body{
+max-width: 100%;
+min-height: 100vh;
+background-color: black;
+
+display: flex;justify-content:center;align-items: center;
+transform: translateX(-350px);
+
+margin:0 auto;
+padding: 2%;
+}
+
+.container{
+/*w & h forks/offsets/splays with ctt*/
+position: relative;
+top: 50px;
+
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+
+}
+div.plate{
+position: absolute;
+transform: translateX(-14%);
+top: 350px;
+left: 50%;
+
+width: 1000px;
+height: 600px;
+border-radius: 50%;
+background: linear-gradient(to right, #f9f9f9,#d7d7d7);
+box-shadow: 0px 35px 10px rgba(0,0,0,0.2);
+}
+div.plate::before{
+content: ""; position: absolute; inset: 12px;
+border-radius: 50%;
+background: linear-gradient(to left, #f9f9f9, #e7e7e7);
+}
+div.plate::after{
+content: ""; position: absolute;inset: 30px;
+border-radius: 50%;
+background: radial-gradient( rgba(0,0,0,0.2) 25%, transparent, transparent);
+}
+div.cup{
+position: absolute;
+top: 275px;
+
+width: 720px;
+height: 500px;
+background: linear-gradient(to right, #f9f9f9, #d9d9d9);
+border-bottom-left-radius: 45%;
+border-bottom-right-radius: 45%;
+}
+
+.handle{
+/*gps*/
+position: absolute;
+top: 15px; left: 563px;
+width: 300px; height: 320px;
+
+/*structure*/
+border: 50px solid #dcdcdc;
+border-bottom: 50px solid transparent;
+border-left: 50px solid transparent;
+border-radius: 50%; 
+/*event*/
+transform:  rotate(43deg);
+z-index: 1;
+}
+
+.handle1{
+position: absolute; top: 15px; left: -140px;
+
+width: 300px; height: 320px;
+border: #f9f9f9 solid 50px;
+border-right:50px solid transparent;
+border-bottom: 50px solid transparent;
+border-radius: 50%;
+
+transform: rotate(-44deg);
+}
+
+div.top{
+position: absolute;
+top: -220px;
+
+width: 100%/*cup:720px*/; 
+height: 432px;/*3/5 720(width/cup)*/
+background:linear-gradient(to left, #f9f9f9, #d9d9d9);
+border-radius: 50%;
+box-shadow: inset 0px 10px 10px #d7d7d7;
+}
+
+
+
+div.circle{
+position: absolute;
+top: 20px;left: 50%;
+transform: translateX(-50%);
+
+width: calc(100% - 20px);
+height: 392px;
+border-radius: 50%;
+background: linear-gradient(to left, #f9f9f9, #d9d9d9);
+overflow: hidden;
+box-sizing: border-box;
+}
+div.tea{
+    position: absolute;top: 20px; left: 0;
+
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(to top,black, #1f0d07, #3f2217);
+    
+}
+
+
+
+
+/*=================================*/
+
+.vapour{
+position: relative;
+
+display: flex;
+
+padding-inline: 20px;
+
+z-index: 1;
+}
+.vapour span{
+position: relative;
+bottom: -100px;
+
+display: block;
+margin: 0 11px 50px;
+
+min-width: 8px;
+height: 150px;
+border-radius: 50%;
+background: #fff;
+
+opacity: 0;
+filter:blur(8px);
+
+animation: animate 5s linear infinite;
+animation-delay:calc(var(--i) * -0.7s);
+}
+@keyframes animate
+{
+0%
+{
+transform: translateY(0) scale(.5);
+opacity: 0%;
+}
+15%
+{
+opacity: 1;
+}
+
+50%
+{
+transform: translateY(-150px) scale(3);/*0.5 * 6*/
+}
+
+95%{
+opacity: 0;
+}
+
+100%
+{
+transform: translateY(-300px) scale(9);/*3 * 3*/
+}
+
+
+
+
+
+</style>
+
+</head>
+<body>
+<div class="container">
+
+    <div class="plate"></div>
+
+    <div class="cup"><!--CUP-->
+
+<div class="top">
+
+<div class="vapour">
+<span style="--i:1"></span>
+<span style="--i:12"></span>
+<span style="--i:4"></span>
+<span style="--i:8"></span>
+<span style="--i:21"></span>
+<span style="--i:10"></span>
+<span style="--i:5"></span>
+<span style="--i:14"></span>
+<span style="--i:2"></span>
+<span style="--i:17"></span>
+<span style="--i:9"></span>
+<span style="--i:4"></span>
+<span style="--i:12"></span>
+<span style="--i:22"></span>
+<span style="--i:1"></span>
+<span style="--i:7"></span>
+<span style="--i:11"></span>
+<span style="--i:3"></span>
+<span style="--i:2"></span>
+<span style="--i:20"></span>
+<span style="--i:9"></span>
+<span style="--i:2"></span>
+<span style="--i:15"></span>
+
+</div>
+
+<div class="circle">
+<div class="tea"></div>
+</div>
+
+</div>
+
+<div class="handle"></div>
+<div class="handle1"></div>
+
+
+
+    </div><!--CUP-->
+
+</div>
+
+</body>
+</html>

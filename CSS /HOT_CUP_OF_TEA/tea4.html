@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tea Cup IV</title>
+<link rel="stylesheet" href="tea4.css">
+<style>
+
+*{
+margin: 0; padding: 0;box-sizing: border-box;
+}
+
+body{
+min-height: 100vh;
+background: #000;
+
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+transform: translateX(-12%);
+
+}
+.container{
+position: relative;
+top: 150px;
+
+}
+.plate{
+width: 500px;height: 200px;
+border-radius: 50%;
+background: linear-gradient(to left, #f9f9f9, #e7e7e7);
+box-shadow: 0 35px 20px rgba(0, 0, 0, 0.2);
+
+/*positioning*/
+position: absolute;
+bottom: -350px;
+left: 50%;
+
+transform: translateX(-22%);
+
+}
+.plate::before{
+content:'';
+position: absolute;
+inset: 12px;
+border-radius: 50%;
+background: linear-gradient(to right, #f9f9f9, #e7e7e7);
+}
+.plate::after{
+content:'';
+
+position: absolute;
+inset:30px;
+border-radius: 50%;
+background: radial-gradient(rgba(0.0.0.0.2)25%, transparent, transparent,transparent);
+
+}
+.cup{
+width: 320px;height: 250px;
+border-bottom-left-radius: 40%;
+border-bottom-right-radius: 40%;
+background: linear-gradient(to right,#f9f9f9,#d9d9d9);
+
+position:absolute;
+top: 40px;left:-15px;
+
+}
+.top{
+width: 320px;height:60px;
+background: linear-gradient(to right, #f9f9f9,#d9f9f9);
+border-radius: 50%;
+
+position:absolute;
+top:-30px;
+left:0px;
+
+
+}
+.vapeur{
+position:relative;
+padding-inline:20px;
+display: flex;
+z-index: 1;
+
+
+}
+.vapeur span{
+
+min-width: 10px;
+height: 120px;
+background:linear-gradient(to right,#f9f9f9,#d9d9d9);
+border-radius: 50%;
+
+position: relative;
+margin: 0 2px 50px;
+display: block;
+
+
+animation: translateYScale 4s linear infinite;
+filter:blur(5px);
+animation-delay: calc(var(--i) * -0.7s);
+opacity: 0;
+}
+
+@keyframes translateYScale{
+0%{transform: translateY(0) scale(.5);opacity:0}
+15%{opacity:1;}
+50%{transform:translateY(-150px) scale(3)}
+75%{opacity:0;}
+100%{transform:translateY(-300px) scale(9)}
+
+
+
+}
+
+
+/*.vapour span{
+
+}
+@keyframes animate
+{
+
+15%
+{
+opacity: 1;
+}
+
+50%
+{
+transform: translateY(-150px) scale(3);
+}
+
+95%{
+opacity: 0;
+}
+
+100%
+{
+transform: translateY(-300px) scale(9);
+}
+
+}
+*/
+
+
+
+
+
+
+.circle{
+width:calc(100% - 20px);height:50px;
+background: linear-gradient(to left, #f9f9f9,#d9d9d9);
+border-radius: 50%;
+
+
+position:absolute;
+top:5px;
+left:10px;
+
+overflow: hidden;
+box-sizing: border-box;
+}
+
+.tea{
+width: 100%;height: 100%;
+border-radius: 50%;
+background: linear-gradient(#000,#000);
+
+position: absolute;
+left:0px; top: 20px;
+}
+
+.handle{
+width: 140px;height: 160px;
+border-radius: 50%;
+border-right: 25px solid #dcdcdc;
+border-top: 25px solid #dcdcdc;
+border-left: 25px solid transparent;
+border-bottom: 25px solid transparent;
+position: absolute;
+right: -60px;
+top:15px;
+transform: rotate(42deg);
+
+}
+
+
+
+
+
+
+</style> 
+</head>
+
+
+<div class="container">
+
+<div class="plate"></div>
+
+
+<div class="cup">
+
+<!--TORPEDO-->
+<div class="boa">
+  
+  <div class="salute">
+    
+    <div class="char1 color fadeIn">B</div>
+    <div class="char2 color fadeIn">O</div>
+    <div class="char3 color fadeIn">N</div>
+    <div class="char3 color fadeIn">N</div>
+    <div class="char3 color fadeIn">E</div>
+    
+  </div>
+  
+  
+  <div class="salute">
+    
+    <div class="char4 color fadeIn">S</div>
+    <div class="char5 color fadeIn">E </div>
+    <div class="char6 color fadeIn">M</div>
+    <div class="char7 color fadeIn">A</div>
+    <div class="char8 color fadeIn">I</div> 
+    <div class="char9 color fadeIn">N</div>
+    <div class="char10 color fadeIn">E</div>
+    
+  </div>
+  
+  
+  <div class="salute">
+    
+    <div class="char11 color fadeIn">M </div>
+    <div class="char12 color fadeIn">É</div>
+    <div class="char13 color fadeIn">R</div>
+    <div class="char14 color fadeIn">È</div> 
+    <div class="char15 color fadeIn">!</div>
+    <div class="char16 color fadeIn">!</div>
+    
+    
+  </div>
+  
+  </div><!--DIV.BOA-->
+
+<!--TORPEDO-->
+
+<div class="top">
+
+<div class="vapeur">
+<span style="--i:1;"></span>
+<span style="--i:12;"></span>
+<span style="--i:4;"></span>
+<span style="--i:7;"></span>
+<span style="--i:13;"></span>
+<span style="--i:16;"></span>
+<span style="--i:2;"></span>
+<span style="--i:17;"></span>
+<span style="--i:3"></span>
+<span style="--i:10;"></span>
+<span style="--i:11;"></span>
+<span style="--i:5;"></span>
+<span style="--i:21;"></span>
+<span style="--i:2;"></span>
+<span style="--i:11;"></span>
+<span style="--i:20;"></span>
+<span style="--i:3;"></span>
+<span style="--i:14;"></span>
+<span style="--i:1;"></span>
+<span style="--i:17;"></span>
+<span style="--i:4;"></span>
+</div>
+
+<div class="circle">
+
+<div class="tea"></div>
+
+</div>
+
+</div>
+
+<div class="handle">
+
+</div>
+
+</div>
+
+</div>
+
+<body>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wavy3</title>
+    <style>
+*{margin: 0;padding: 0;box-sizing: border-box;}
+
+.wavy3{
+width: 100%;height: 100vh;
+background-color: #329b53;
+
+position: relative;
+overflow-x: hidden;
+}
+
+.wave{
+position: absolute;bottom: 0;left: 0;
+width: 100%;height: 100px;
+background-image:url(img/wave.png);
+background-size:1000px, 100px;
+}
+.wave1{
+bottom: 0;
+
+opacity: 1;
+z-index: 1000;
+
+animation: wavy 30s linear infinite;
+animation-delay: 0s;
+}
+
+.wave2{
+bottom: 10px;
+
+opacity: 0.5;
+z-index: 999;
+/*15s: 1/2 of 30s*/
+animation: wavy2 15s linear infinite;
+animation-delay: -5s;
+}
+.wave3{
+
+bottom: 15px;
+opacity: 0.2;
+/*30s: 1/1 of 30s*/
+animation: wavy 30s linear infinite;
+animation-delay: -2s;
+
+z-index: 998;
+}
+.wave4{
+bottom: 20px;
+opacity: 0.7;
+/*5s: 1/6 of 30s*/
+animation: wavy 5s linear infinite;
+animation-delay: -5s;
+
+z-index: 997;
+}
+/*
+BOTTOM: 0, 10PX, 15PX, 20PX
+OPACITY: 1, 0.5, O.2, 0.7
+Z-INDEX: 1000, 999, 998, 997
+ANIMATION-DURATION & ANIMATION-DELAY
+30S 0S, 15S -5S, 30S -2S, 5S -5S
+*/
+
+@keyframes wavy {
+ 0%{ background-position-x: 0;}
+ 100%{background-position-x:1000px;}  
+}
+@keyframes wavy2 {
+    0%{background-position-x:0}
+    100%{background-position-x: -1000px}
+    
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="wavy3">
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+        
+    </div>
+</body>
+</html>

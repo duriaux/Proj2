@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apeshit Ball</title>
+
+<style>
+*{padding: 0;margin: 0;}
+
+body{height: 100vh;display: grid;justify-content: center;align-items: center;}
+
+.round
+{
+position: relative;
+
+display: grid;
+justify-content: center;
+align-items: center;
+
+
+}
+
+.circle{
+position: absolute;
+
+width: 120px;
+height: 120px;
+border-radius: 72% 28% 35% 65% / 42% 48% 52% 58%; 
+background-image:radial-gradient(circle at 35% 45%, #0f0,rgb(30, 30, 196));
+
+
+box-shadow:
+-35px 90px 210px 2px #36779d,
+35px 90px 210px 2px #36779d,
+45px 65px 50px -35px #36779d;
+
+z-index: 2;
+
+}
+
+
+.circle:before{
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+
+width: 100%;
+height: 100%;
+border-radius: 72% 28% 35% 65% / 42% 48% 52% 58%; 
+
+background-image:radial-gradient(circle at 35% 45%, #0f0,rgb(30, 30, 196));
+
+
+box-shadow:
+-35px 90px 210px 2px #36779d,
+35px 90px 210px 2px #36779d,
+45px 65px 50px -35px #36779d;
+
+
+z-index: -1;
+}
+
+.circle:after{
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+
+width: 100%;
+height: 100%;
+border-radius: 72% 28% 35% 65% / 42% 48% 52% 58%; 
+
+background-image:radial-gradient(circle at 35% 45%, #0f0,rgb(30, 30, 196));
+
+
+box-shadow:
+-35px 90px 210px 2px #36779d,
+35px 90px 210px 2px #36779d,
+45px 65px 50px -35px #36779d;
+
+z-index: -1;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="round">
+
+
+</div>
+<script src="anime.min (5).js"></script> 
+<script>
+
+const div = document.querySelector('.round');
+
+for (let i = 0; i < 2; i++) {
+const ball = document.createElement('div');
+ball.classList.add('circle');
+/////div.insertAdjacentElement('afterend',ball);
+div.appendChild(ball);
+} 
+
+function bounceBall(){
+
+anime({
+targets:'.round .circle',
+translateX: function(){
+return anime.random(-500, 500);
+},
+translateY:function(){
+return anime.random(-700, 700);
+},
+scale: function(){
+return anime.random(2,1);
+},
+easing: 'linear',
+duration: 4000,
+delay: stagger(10),
+complete: bounceBall,
+})
+}
+bounceBall();
+
+
+
+
+</script>
+
+</body>
+
+</html>

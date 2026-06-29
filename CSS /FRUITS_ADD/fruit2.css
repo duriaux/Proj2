@@ -1,0 +1,107 @@
+main{
+position: inherit;
+}
+.item{
+position: absolute;
+top:0;
+left:0;
+
+width: 100%;height: 100%;
+background:var(--bg);
+
+display: none;
+overflow: hidden;
+}
+.item.active{
+display: block;
+}
+.item .title{
+/*apearance*/
+font-size: 15em;
+color: #ffffffb2;
+font-weight: bold;
+font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+/*positioning of text*/
+text-align: center;
+position:absolute; 
+top:50%;
+left:50%;
+transform: translate(-50%, -50%);
+
+animation: sliding 7s ease-in-out 1;
+
+z-index: 1;
+
+}
+
+.item .fruit{
+display: block;
+max-width: 100%;
+
+width: 70%;
+
+
+position:absolute; 
+top:0px;
+left:400px;
+
+animation: sliding 5s ease-in-out 1;
+
+z-index: 3;
+
+}
+
+.item .soda{
+/*CUSTOM STYLIZATION*/
+display: block;
+max-width: 100%;
+
+width: 800px;
+
+text-align: center;
+position:absolute; 
+top:50%;
+left:50%;
+transform: translate(-50%, -50%);
+
+
+animation: sliding 3s ease-in-out 1;
+
+z-index: 2;
+
+}
+
+#prev, #next{
+width: 40px;height: 40px;border-radius: 50%;
+border: 2px solid #ffffff;
+background: #eee9;
+
+color: #000;
+
+
+position:absolute;
+top:50%;
+
+font-size: xx-large;
+text-align: center;
+display: flex;justify-content: center;align-items: center;
+
+
+ z-index: 4;
+}
+#next{
+right: 30px;
+}
+#prev{
+left:30px;
+}
+.icon{
+font-size: xx-large;
+text-align: center;
+display: flex;justify-content: center;align-items: center;
+}
+
+@keyframes sliding{
+from{top: 100%; opacity:0}
+}
